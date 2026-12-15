@@ -22,5 +22,49 @@ namespace WorldExplorer.Services
 
         //helper P(file) that gives the full path of a file inside the apps private data folder
         string P(string file) => Path.Combine(FileSystem.AppDataDirectory, file);
+
+        public async Task<List<Country>> GetCountriesAsync()
+        {
+            var paths = P("countries.json");
+            if (File.Exists(paths))
+            {
+                try
+                {
+                    //trying to read the file if it exists and return the list
+                    //if it fails we delete it and move on
+                    return Parse(await File.ReadAllTextAsync(paths));
+                }
+                catch
+                {
+                    File.Delete(paths);
+                }
+            }
+            try
+            {
+                //downloading the json file
+                var json = await http.GetStringAsync(url);
+                //parse it to check if its valid
+                var list = Parse(json);
+                //saving it to the paths file and returning a list
+                await File.WriteAllTextAsync(paths, json);
+                //returning list after serialisation
+                return list;
+            }
+            catch
+            {
+                //returning an empty list if parse fails
+                return new List<Country>();
+            }
+        }
+        //deserialises the json file into c# 
+        static List<Country> Parse(string json)
+        {
+            //deserialising using the jsonoption object serialiser
+            var list = JsonSerializer.Deserialize<List<Country>>(json,serializer);
+            //throw an exception if empty or null
+            if (list is null || list.Count == 0)
+                throw new JsonException("Empty");
+            return list;
+        }
     }
 }
