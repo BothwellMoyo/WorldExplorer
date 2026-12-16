@@ -71,26 +71,40 @@ namespace WorldExplorer.Services
             return list;
         }
 
-        //allows me to use any data tyoe for both save and load methods, generic type placeholder
-        //T stands in for whatever type was passed when the method is called
-        public T Load<T>(String file) where T: new()
-        {
-            var path = P(file);
-            if (File.Exists(path))
-            {
-                return JsonSerializer.Deserialize<T>(File.ReadAllText(path)) ?? new T();
-            }
-            return new T();
-        }
-
-        //saving the data like appData, userData, settingsData or any data into a json format
-        public void Save<T>(string file, T data)
+        //saving and loading user settings, favourites and quiz history
+        //turning an object into json text and writing it to a file
+        //Load reads it back.
+        public AppSettings LoadSettings()
         {
             try
             {
-                File.WriteAllText(P(file), JsonSerializer.Serialize(data));
+                string path = GetPath("settings.json");
+                if (File.Exists(path))
+                {
+                    string json = File.ReadAllText(path);
+                    AppSettings settings? = JsonSerializer.Deserialize<AppSettings>(json);
+                    if (settings != null)
+                    {
+                        return settings;
+                    }
+                }
             }
-            catch { }
+            catch (Exception)
+            {
+
+            }
+        }
+
+        //saving settings into json format and reading it into a file
+        public void Save(AppSettings settings)
+        {
+            try
+            {
+                string json = JsonSerializer.Serialize(settings);
+                string path = GetPath("settings.json");
+                File.WriteAllText(path, json);
+            }
+            catch(Exception) { }
         }
     }
 }
