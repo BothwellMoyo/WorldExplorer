@@ -11,7 +11,7 @@ namespace WorldExplorer.Services
         //gives every viewModel and page one shared storage device object instead of creating a brand new one
         //every time we need files or counteies
         //so that every view model can access it and main page too
-        public static StorageService Instance { get; } = new();
+        //public static StorageService Instance { get; } = new();
         const string url = "https://raw.githubusercontent.com/DonH-ITS/jsonfiles/main/countries-2026.json";
        
         //keeping the application from hanging if internet is flaking
@@ -20,23 +20,27 @@ namespace WorldExplorer.Services
         //matching the jso property names to the c#, case insensitive
         static readonly JsonSerializerOptions serializer = new() { PropertyNameCaseInsensitive = true };
 
-        //helper P(file) that gives the full path of a file inside the apps private data folder
-        string P(string file) => Path.Combine(FileSystem.AppDataDirectory, file);
+        //getting full path of a file in app data folder
+        private string GetPath(string file)
+        {
+            return Path.Combine(FileSystem.Current.AppDataDirectory, file);
+        }
 
         public async Task<List<Country>> GetCountriesAsync()
         {
-            var paths = P("countries.json");
-            if (File.Exists(paths))
+            string path = GetPath("countries.json");
+            if (File.Exists(path))
             {
                 try
                 {
                     //trying to read the file if it exists and return the list
                     //if it fails we delete it and move on
-                    return Parse(await File.ReadAllTextAsync(paths));
+                    string savedJson = File.ReadAllText(path);
+                    return Parse(await File.ReadAllTextAsync(savedJson));
                 }
                 catch
                 {
-                    File.Delete(paths);
+                    File.Delete(path);
                 }
             }
             try
@@ -57,7 +61,7 @@ namespace WorldExplorer.Services
             }
         }
         //deserialises the json file into c# 
-        static List<Country> Parse(string json)
+        private List<Country> Parse(string json)
         {
             //deserialising using the jsonoption object serialiser
             var list = JsonSerializer.Deserialize<List<Country>>(json,serializer);
@@ -72,7 +76,7 @@ namespace WorldExplorer.Services
         public T Load<T>(String file) where T: new()
         {
             var path = P(file);
-            if (File.Exists(file))
+            if (File.Exists(path))
             {
                 return JsonSerializer.Deserialize<T>(File.ReadAllText(path)) ?? new T();
             }
@@ -84,7 +88,7 @@ namespace WorldExplorer.Services
         {
             try
             {
-                File.WriteAllText(file, JsonSerializer.Serialize(data));
+                File.WriteAllText(P(file), JsonSerializer.Serialize(data));
             }
             catch { }
         }
