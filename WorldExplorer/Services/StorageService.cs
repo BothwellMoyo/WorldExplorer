@@ -96,7 +96,7 @@ namespace WorldExplorer.Services
         }
 
         //saving settings into json format and reading it into a file
-        public void Save(AppSettings settings)
+        public void SaveSettings(AppSettings settings)
         {
             try
             {
@@ -105,6 +105,40 @@ namespace WorldExplorer.Services
                 File.WriteAllText(path, json);
             }
             catch(Exception) { }
+        }
+
+        //loading user data settings
+        public UserData LoadUserSettings()
+        {
+            try
+            {
+                string path = GetPath("userdata.json");
+                if (File.Exists(path))
+                {
+                    string json = File.ReadAllText(path);
+                    UserData data? = JsonSerializer.Deserialize<AppSettings>(json);
+                    if (data != null)
+                    {
+                        return settings;
+                    }
+                }
+            }
+            catch (Exception)
+            {
+
+            }
+        }
+
+        //save user data
+        public void SaveUserData(UserData data)
+        {
+            try
+            {
+                string json = JsonSerializer.Serialize(data);
+                string path = GetPath("userdata.json");
+                File.WriteAllText(path, json);
+            }
+            catch (Exception) { }
         }
     }
 }
