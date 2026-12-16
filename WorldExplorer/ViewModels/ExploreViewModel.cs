@@ -13,15 +13,42 @@ namespace WorldExplorer.ViewModels
         //backing fields
         string _search="",_region="All",_sort="Name",_status="";
 
-        //calls the favourite inside Country.cs
-        public Command<Country> ToggleFavourite{ get; }
+        //loading the settings to the page view model
+        public async Task LoadSettingsAsync()
+        {
+            //loading app settings from json
+            var settings = _storage.Load<AppSettings>("settings.json");
+            //loading user data from json
+            var userData = _storage.Load<UserData>("userdata.json");
+            //loading the countries
+            var _countries = await _storage.GetCountriesAsync();
 
+            foreach(var country in _countries)
+            {
+                //for every country which is favourite that contains a displayName
+                country.IsFavourite = userData.Favourites.Contains(country.DisplayName);
+                //rebuilding regions and putting it in a distinct order then raising onpropertychanged for regions
+                Regions = new List<string> { "All" };
+                Regions.AddRange(_countries.Select(country => country.Region).Distinct().OrderBy(r => r));
+                OnPropertyChanged(nameof(Regions));
+                //using the saved default region and default sorting if they exist in the lists otherwise use All/ order by name
+                //then raising onpropertychanged
+                _region = Regions.Contains(settings.DefaultRegion) ? settings.DefaultRegion : "All";
+                _sort = SortOptions.Contains(settings.DefaultSort) ? settings.DefaultSort : "Name";
+                OnPropertyChanged(nameof(SelectedRegion));
+                OnPropertyChanged(nameof(SelectedSort));
+                Apply();
+            }
+            
+        }
 
         //to toggle run the ToggleFavourite Method
+        public Command<Country> ToggleFavouriteCommand { get; }
         public ExploreViewModel()
         {
-            ToggleFavourite = new Command<Country>(ToggleFav);
+            ToggleFavouriteCommand = new Command<Country>(ToggleFav);
         }
+        
         public string Status
         {
             get => _status;
