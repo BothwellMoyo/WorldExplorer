@@ -36,7 +36,7 @@ namespace WorldExplorer.Services
                     //trying to read the file if it exists and return the list
                     //if it fails we delete it and move on
                     string savedJson = File.ReadAllText(path);
-                    return Parse(await File.ReadAllTextAsync(savedJson));
+                    return Parse(savedJson);
                 }
                 catch
                 {
@@ -48,9 +48,9 @@ namespace WorldExplorer.Services
                 //downloading the json file
                 var json = await http.GetStringAsync(url);
                 //parse it to check if its valid
-                var list = Parse(json);
+                List<Country> list = Parse(json);
                 //saving it to the paths file and returning a list
-                await File.WriteAllTextAsync(paths, json);
+                await File.WriteAllTextAsync(path, json);
                 //returning list after serialisation
                 return list;
             }
@@ -64,7 +64,7 @@ namespace WorldExplorer.Services
         private List<Country> Parse(string json)
         {
             //deserialising using the jsonoption object serialiser
-            var list = JsonSerializer.Deserialize<List<Country>>(json,serializer);
+            List<Country>? list = JsonSerializer.Deserialize<List<Country>>(json,serializer);
             //throw an exception if empty or null
             if (list is null || list.Count == 0)
                 throw new JsonException("Empty");
@@ -82,7 +82,7 @@ namespace WorldExplorer.Services
                 if (File.Exists(path))
                 {
                     string json = File.ReadAllText(path);
-                    AppSettings settings? = JsonSerializer.Deserialize<AppSettings>(json);
+                    AppSettings? settings = JsonSerializer.Deserialize<AppSettings>(json);
                     if (settings != null)
                     {
                         return settings;
@@ -93,6 +93,7 @@ namespace WorldExplorer.Services
             {
 
             }
+            return new AppSettings();
         }
 
         //saving settings into json format and reading it into a file
@@ -108,7 +109,7 @@ namespace WorldExplorer.Services
         }
 
         //loading user data settings
-        public UserData LoadUserSettings()
+        public UserData LoadUserData()
         {
             try
             {
@@ -116,10 +117,10 @@ namespace WorldExplorer.Services
                 if (File.Exists(path))
                 {
                     string json = File.ReadAllText(path);
-                    UserData data? = JsonSerializer.Deserialize<AppSettings>(json);
+                    UserData? data = JsonSerializer.Deserialize<UserData>(json);
                     if (data != null)
                     {
-                        return settings;
+                        return data;
                     }
                 }
             }
@@ -127,6 +128,7 @@ namespace WorldExplorer.Services
             {
 
             }
+            return new UserData();
         }
 
         //save user data
