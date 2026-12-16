@@ -35,8 +35,7 @@ namespace WorldExplorer.Services
                 {
                     //trying to read the file if it exists and return the list
                     //if it fails we delete it and move on
-                    string savedJson = File.ReadAllText(path);
-                    return Parse(savedJson);
+                    return Parse(await File.ReadAllTextAsync(path));
                 }
                 catch
                 {
