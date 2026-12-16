@@ -66,5 +66,27 @@ namespace WorldExplorer.Services
                 throw new JsonException("Empty");
             return list;
         }
+
+        //allows me to use any data tyoe for both save and load methods, generic type placeholder
+        //T stands in for whatever type was passed when the method is called
+        public T Load<T>(String file) where T: new()
+        {
+            var path = P(file);
+            if (File.Exists(file))
+            {
+                return JsonSerializer.Deserialize<T>(File.ReadAllText(path)) ?? new T();
+            }
+            return new T();
+        }
+
+        //saving the data like appData, userData, settingsData or any data into a json format
+        public void Save<T>(string file, T data)
+        {
+            try
+            {
+                File.WriteAllText(file, JsonSerializer.Serialize(data));
+            }
+            catch { }
+        }
     }
 }
