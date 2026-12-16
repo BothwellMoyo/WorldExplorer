@@ -1,4 +1,5 @@
-﻿using WorldExplorer.Services;
+﻿using WorldExplorer.Models;
+using WorldExplorer.Services;
 
 namespace WorldExplorer
 {
@@ -15,9 +16,10 @@ namespace WorldExplorer
         {
             base.OnAppearing();
             //testing to see if it downloads the files
-            var countryList = await StorageService.Instance.GetCountriesAsync();
+            StorageService storage = new StorageService();
+            List<Country> countries = await storage.GetCountriesAsync();
             //loading to title temporarily
-            Title = $"Loaded {countryList.Count} countries";
+            Title = $"Loaded {countries.Count} countries";
         }
 
         private void OnCounterClicked(object? sender, EventArgs e)
