@@ -149,7 +149,7 @@ namespace WorldExplorer.ViewModels
         }
 
         //ToggleFavourite runs when a star is pressed, saves the favourite names so they are still there after the app restarts
-        private void ToggleFavourite(Country country)
+        public void ToggleFavourite(Country country)
         {
             //flipping the favourite
             country.IsFavourite = !country.IsFavourite;

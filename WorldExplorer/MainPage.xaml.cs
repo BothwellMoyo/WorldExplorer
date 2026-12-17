@@ -1,57 +1,84 @@
 ﻿using WorldExplorer.Models;
 using WorldExplorer.Services;
+using WorldExplorer.ViewModels;
 
 namespace WorldExplorer
 {
     public partial class MainPage : ContentPage
     {
-        int count = 0;
+        private bool _isLoaded = false;
 
+        //connecting the xaml to the exploreviewmodel.cs
+        private ExploreViewModel _viewModel;
         public MainPage()
         {
             InitializeComponent();
+            _viewModel = new ExploreViewModel();
+            BindingContext = _viewModel;
         }
 
         protected override async void OnAppearing()
         {
             base.OnAppearing();
-            //testing to see if it downloads the files
-            StorageService storage = new StorageService();
-            List<Country> countries = await storage.GetCountriesAsync();
-            //loading to title temporarily
-            Title = $"Loaded {countries.Count} countries";
+            if (_isLoaded)
+            {
+                //if the page is already loaded do nothing
+                return;
+            }
+            _isLoaded = true;
+            //loading saved settings
+            await _viewModel.LoadAsync();
+            //finds index of selected region inside the picker
+            //selects that item so the picker matches loaded settings and triggers function in it
+            RegionPicker.SelectedIndex = RegionPicker.Items.IndexOf(_viewModel.SelectedRegion);
+
         }
 
       
 
         private void RegionPicker_SelectedIndexChanged(object sender, EventArgs e)
         {
-
+            if (RegionPicker.SelectedIndex < 0)
+            {
+                return;
+            }
+            //triggering the viewModel
+            _viewModel.SelectedRegion = RegionPicker.Items[RegionPicker.SelectedIndex];
         }
 
-        private void Quiz_Clicked(object sender, EventArgs e)
+        private async void Quiz_Clicked(object sender, EventArgs e)
         {
-
+            await Navigation.PushAsync(QuizPage());
         }
 
-        private void Compare_Clicked(object sender, EventArgs e)
+        private async void Compare_Clicked(object sender, EventArgs e)
         {
-
+            await Navigation.PushAsync(ComparePage());
         }
 
-        private void Settings_Clicked(object sender, EventArgs e)
+        private async void Settings_Clicked(object sender, EventArgs e)
         {
-
+            await Navigation.PushAsync(SettingsPage());
         }
 
-        private void CountriesViewModel_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private async void CountriesViewModel_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-
+            if (e.CurrentSelection.Count == 0)
+            {
+                return;
+            }
+            //changing the event object into a country object
+            Country country = (Country)e.CurrentSelection[0];
+            CountriesViewModel.SelectedItem = null;
+            //going to the details page for that country
+            await Navigation.PushAsync(new DetailPage(country));
         }
 
         private void Favourite_Clicked(object sender, EventArgs e)
         {
-
+            Button button = (Button)sender;
+            Country country = (Country)button.BindingContext;
+            _viewModel.ToggleFavourite(country);
         }
     }
 }
