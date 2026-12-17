@@ -85,6 +85,14 @@ namespace WorldExplorer.ViewModels
             //loading all the countries into the list
             _allCountries = await _storage.GetCountriesAsync();
 
+            //load the user data and looping through all countries, setting isFavourite to true when the favaourite list contains 
+            //its display name
+            UserData userdata = new UserData();
+            foreach (Country country in _allCountries)
+            {
+                country.IsFavourite = userdata.Favourites.Contains(country.DisplayName);
+            }
+            //ApplyFilters();
         }
     }
 }
