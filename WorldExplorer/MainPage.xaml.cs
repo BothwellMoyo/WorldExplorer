@@ -22,16 +22,36 @@ namespace WorldExplorer
             Title = $"Loaded {countries.Count} countries";
         }
 
-        private void OnCounterClicked(object? sender, EventArgs e)
+      
+
+        private void RegionPicker_SelectedIndexChanged(object sender, EventArgs e)
         {
-            count++;
 
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
+        }
 
-            SemanticScreenReader.Announce(CounterBtn.Text);
+        private void Quiz_Clicked(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Compare_Clicked(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Settings_Clicked(object sender, EventArgs e)
+        {
+
+        }
+
+        private void CountriesViewModel_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+
+        }
+
+        private void Favourite_Clicked(object sender, EventArgs e)
+        {
+
         }
     }
 }
