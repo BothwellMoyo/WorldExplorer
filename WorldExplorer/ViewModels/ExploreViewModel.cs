@@ -94,5 +94,11 @@ namespace WorldExplorer.ViewModels
             }
             //ApplyFilters();
         }
+
+        //searching, filtering, and sorting
+        //rebuilding what the user sees whenever search, region or sort changes
+        //looping through the whole list keeping countries that match, sorting them with a switch
+        //full list is never changed and clearing it brings back every country
+
     }
 }
