@@ -177,13 +177,43 @@ namespace WorldExplorer.ViewModels
                     _questions.Add(country);
                 }
             }
-            _questions = 0;
+            _questionNumber = 0;
             _score = 0;
             ScoreText = "Score :0";
             History = new ObservableCollection<QuizAttempt>(storage.LoadUserData().Attempts);
             IsFinished = false;
             IsPlaying = true;
-            ShowQuestions();
+            ShowQuestions();//show the questions
+        }
+        //building one multiple choice question
+        //pick theree wrong capitals from other countries then insert the correct capital at random position
+        //so that the answers appear in a different order each time
+        private void ShowQuestions()
+        {
+            //getting the correct capital
+            _correctCapital = _questions[_questionNumber].CapitalText;
+            //displaying the message
+            QuestionText = $"Question {_questionNumber+1} of {_questions.Count}: What is the capital of " + _questions[_questionNumber].DisplayName;
+            //storing 3 random capital options
+            List<string> options = new();
+            Random _random = new Random();
+            //stopping at 3 capitals
+            while (options.Count < 3)
+            {
+                string capital = _pool[_random.Next(_pool.Count)].CapitalText;
+                //if capital isnt equal to the correct capital and is not in the options list
+                if (capital != _correctCapital && !options.Contains(capital))
+                {
+                    //adding to the list
+                    options.Add(capital);
+                }
+            }
+            //inserts the correct capital between 0 and 4
+            options.Insert(_random.Next(4), _correctCapital);
+            Option1 = options[0];
+            Option2 = options[1];
+            Option3 = options[2];
+            Option4 = options[3];
         }
     }
 }
