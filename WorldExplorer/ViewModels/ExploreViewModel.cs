@@ -17,7 +17,7 @@ namespace WorldExplorer.ViewModels
         private StorageService _storage = new StorageService();
 
         //sort command of string running in constructor running SortCountries
-        Command<string> SortCommand { get; }
+        public Command<string> SortCommand { get; }
 
         public ExploreViewModel()
         {
@@ -80,7 +80,7 @@ namespace WorldExplorer.ViewModels
         //loading saved settings
         public async Task LoadAsync()
         {
-            StorageService _storage = new StorageService();
+            _storage = new StorageService();
             AppSettings settings = _storage.LoadSettings();//returns Appsettings with defaults if file is not found
             _selectedRegion = settings.DefaultRegion;//sets the region filter
             _sortBy = settings.DefaultSort;//sets the sorting mode
@@ -126,7 +126,7 @@ namespace WorldExplorer.ViewModels
                     Countries = new ObservableCollection<Country>(matches.OrderByDescending(c => c.Area));
                     break;
                 default:
-                    Countries = new ObservableCollection<Country>(matches.OrderByDescending(c => c.DisplayName));
+                    Countries = new ObservableCollection<Country>(matches.OrderBy(c => c.DisplayName));
                     break;
             }
 
