@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorldExplorer.Views.ComparePage"
+             Title="ComparePage">
+    <Grid Padding="15"
+          RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+          ColumnDefinitions="*,*"
+          ColumnSpacing="10"
+          RowSpacing="7">
+        <Picker Grid.Row="0" 
+                Grid.Column="0" 
+                Title="Country A"
+                ItemsSource="{Binding CountryNames}"
+                x:Name="PickerA"
+                SelectedIndexChanged="PickerA_SelectedIndexChanged"/>
+
+        <Picker Grid.Row="0" 
+                Grid.Column="1" 
+                Title="Country B"
+                ItemsSource="{Binding CountryNames}"
+                x:Name="PickerB"
+                SelectedIndexChanged="PickerB_SelectedIndexChanged"/>
+        <Label Grid.Row="1"
+               Grid.Column="0"
+               Text="{Binding CountryA.CapitalText,StringFormat='Capital {0}'}"/>
+        <Label Grid.Row="1"
+               Grid.Column="1"
+               Text="{Binding CountryB.CapitalText,StringFormat='Capital {0}'}"/>
+        <Label Grid.Row="2"
+                Grid.Column="0"
+                Text="{Binding CountryA.PopulationText,StringFormat='Population {0}'}"/>
+        <Label Grid.Row="2"
+                Grid.Column="1"
+                Text="{Binding CountryA.PopulationText,StringFormat='Population {0}'}"/>
+        <Label Grid.Row="3"
+                Grid.Column="0"
+                Text="{Binding CountryA.AreaText,StringFormat='Area {0}'}"/>
+        <Label Grid.Row="3"
+               Grid.Column="1"
+                Text="{Binding CountryA.AreaText,StringFormat='Area {0}'}"/>
+        <Label Grid.Row="4"
+               Grid.ColumnSpan="2"
+               Text="{Binding Summary}"
+               FontAttributes="Bold"/>
+    </Grid>
+</ContentPage>
