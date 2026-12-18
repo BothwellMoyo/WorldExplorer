@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorldExplorer.Views.QuizPage"
+             Title="QuizPage">
+    <VerticalStackLayout Padding="15"
+                         Spacing="10">
+        <Label Text="{Binding ScoreText}"
+               FontSize="20"
+               FontAttributes="Bold"/>
+        <VerticalStackLayout IsVisible="{Binding IsPlaying}">
+            <Label Text="{Binding QuestionText}" FontSize="30"/>
+            <Button Text="{Binding Option1}"
+                    Command="{Binding AnswerCommand}"
+                    CommandParameter="{Binding Option1}"/>
+            <Button Text="{Binding Option2}"
+                    Command="{Binding AnswerCommand}"
+                    CommandParameter="{Binding Option2}"/>
+            <Button Text="{Binding Option3}"
+                    Command="{Binding AnswerCommand}"
+                    CommandParameter="{Binding Option3}"/>
+            <Button Text="{Binding Option4}"
+                    Command="{Binding AnswerCommand}"
+                    CommandParameter="{Binding Option4}"/>
+        </VerticalStackLayout>
+        <VerticalStackLayout IsVisible="{Binding IsFinished}">
+            <Label Text="{Binding Summary}"
+                   FontSize="20"
+                   FontAttributes="Bold"/>
+            <Button Text="Play"
+                    FontSize="15"
+                    FontAttributes="Bold"
+                    Command="{Binding RestartCommand}"/>
+            <Label Text="Attempt history"
+                   FontAttributes="Bold"/>
+            <CollectionView HeightRequest="200"
+                            ItemsSource="{Binding History}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <HorizontalStackLayout Spacing="10" Padding="4">
+                            <Label Text="{Binding Date, StringFormat='{0:dd/MM/yyyy HH:mm}'}"/>
+                            <Label Text="{Binding Score, StringFormat='{Score: {0}}'}"/>
+                            <Label Text="{Binding Total, StringFormat='{Score: {0}}'}"/>
+                        </HorizontalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </VerticalStackLayout>
+</ContentPage>

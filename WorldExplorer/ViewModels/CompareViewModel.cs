@@ -101,11 +101,11 @@ namespace WorldExplorer.ViewModels
                 //displaying the one with the larger population
                 if (_countryA.Population > _countryB.Population)
                 {
-                    Summary = "Country " + _countryA.DisplayName + " has a larget population than Country " + _countryB.Population;
+                    Summary = "Country " + _countryA.DisplayName + " has a larger population than Country " + _countryB.DisplayName;
                 }
                 else if (_countryB.Population > _countryA.Population)
                 {
-                    Summary = "Country " + _countryB.DisplayName + " has a larget population than Country " + _countryA.Population;
+                    Summary = "Country " + _countryB.DisplayName + " has a larger population than Country " + _countryA.DisplayName;
                 }
                 else Summary = "Both countries have the same name";
             }

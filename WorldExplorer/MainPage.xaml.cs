@@ -49,7 +49,7 @@ namespace WorldExplorer
 
         private async void Quiz_Clicked(object sender, EventArgs e)
         {
-            //await Navigation.PushAsync(new QuizPage());
+            await Navigation.PushAsync(new QuizPage());
         }
 
         private async void Compare_Clicked(object sender, EventArgs e)
