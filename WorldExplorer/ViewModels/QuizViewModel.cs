@@ -215,5 +215,54 @@ namespace WorldExplorer.ViewModels
             Option3 = options[2];
             Option4 = options[3];
         }
+
+        //if choice equals _correctCapital add 1 to _score and update Text
+        public void Answer(string choice)
+        {
+            if (choice == _correctCapital)
+            {
+                _score++;
+                ScoreText = $"Score: {_score}";
+            }
+            //move on to next question
+            _questionNumber++;
+            if (_questionNumber >= _questions.Count)
+            {
+                FinishQuiz();
+            }
+            else
+            {
+                ShowQuestions();
+            }
+        }
+        //load user data, create a quiz attempts(date now, score, total)
+        //add it to attempts and save
+        public void FinishQuiz()
+        {
+            UserData userData = storage.LoadUserData();
+            QuizAttempt attempt = new QuizAttempt();
+            attempt.Date = DateTime.Now;
+            attempt.Score = _score;
+            attempt.Total = _questions.Count;
+            userData.Attempts.Add(attempt);
+            storage.SaveUserData(userData);
+
+            //storing best score and total score and getting average
+            int bestScore = 0, totalScore =0;
+            foreach (QuizAttempt attempts in userData.Attempts)
+            {
+                totalScore += attempts.Score;
+                if (attempts.Score > bestScore)
+                {
+                    bestScore = attempts.Score;
+                }
+            }
+            double averageScore = (double)totalScore / (double)userData.Attempts.Count;
+            Summary = $"You scored: {_score}, Your best score is: {bestScore}\n Your average score: {averageScore.ToString("F1")}\n";
+            //updating attempts
+            History = new ObservableCollection<QuizAttempt>(userData.Attempts);
+            IsPlaying = false;
+            IsFinished = true;
+        }
     }
 }

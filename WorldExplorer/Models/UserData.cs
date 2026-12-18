@@ -4,7 +4,7 @@ namespace WorldExplorer.Models
 {
     public class QuizAttempt
     {
-        public DateTime date { get; set; }//stores date data
+        public DateTime Date { get; set; }//stores date data
         public int Score { get; set; }//stores the score
         public int Total { get; set; }//stores the total
     }
