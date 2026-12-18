@@ -52,6 +52,13 @@ public class Country : ObservableObject
             OnPropertyChanged(nameof(FavText));//changes with FavText
         }
     }
+    public bool HasCapital
+    {
+        get
+        {
+            return Capital != null && Capital.Count > 0;
+        }
+    }
     public string FavText => IsFavourite ? "★" : "☆";//adding stars based on if favourite is true or false
 
     //safely displaying helpers, xaml is bound to this

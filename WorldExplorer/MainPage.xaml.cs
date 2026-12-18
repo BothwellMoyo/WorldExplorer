@@ -1,6 +1,7 @@
 ﻿using WorldExplorer.Models;
 using WorldExplorer.Services;
 using WorldExplorer.ViewModels;
+using WorldExplorer.Views;
 
 namespace WorldExplorer
 {
@@ -48,17 +49,17 @@ namespace WorldExplorer
 
         private async void Quiz_Clicked(object sender, EventArgs e)
         {
-            await Navigation.PushAsync(QuizPage());
+            //await Navigation.PushAsync(new QuizPage());
         }
 
         private async void Compare_Clicked(object sender, EventArgs e)
         {
-            await Navigation.PushAsync(ComparePage());
+            await Navigation.PushAsync(new ComparePage());
         }
 
         private async void Settings_Clicked(object sender, EventArgs e)
         {
-            await Navigation.PushAsync(SettingsPage());
+            //await Navigation.PushAsync(new SettingsPage());
         }
 
         private async void CountriesViewModel_SelectionChanged(object sender, SelectionChangedEventArgs e)
