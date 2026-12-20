@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorldExplorer.Views.SettingsPage"
+             Title="SettingsPage">
+    <VerticalStackLayout Padding="15"
+                         Spacing="10">
+        <Label Text="Default Theme"/>
+        <Picker x:Name="ThemePicker"
+                SelectedIndexChanged="ThemePicker_SelectedIndexChanged">
+            <Picker.Items>
+                <x:String>System</x:String>
+                <x:String>Light</x:String>
+                <x:String>Dark</x:String>
+            </Picker.Items>
+        </Picker>
+        <Label Text="Default Region"/>
+        <Picker x:Name="RegionPicker"
+                SelectedIndexChanged="RegionPicker_SelectedIndexChanged">
+            <Picker.Items>
+                <x:String>All</x:String>
+                <x:String>Africa</x:String>
+                <x:String>Americas</x:String>
+                <x:String>Antarctic</x:String>
+                <x:String>Asia</x:String>
+                <x:String>Europe</x:String>
+                <x:String>Oceania</x:String>
+            </Picker.Items>
+        </Picker>
+        <Label Text="Default Sort"/>
+        <Picker x:Name="SortPicker"
+                SelectedIndexChanged="SortPicker_SelectedIndexChanged">
+            <Picker.Items>
+                <x:String>Name</x:String>
+                <x:String>Population</x:String>
+                <x:String>Area</x:String>
+            </Picker.Items>
+        </Picker>
+        <Label Text="{Binding QuizLength,StringFormat='Quiz Length: {0} questions'}"/>
+        <Stepper x:Name="QuizStepper"
+                 Minimum="3"
+                 Maximum="20"
+                 Increment="1"
+                 ValueChanged="QuizStepper_ValueChanged"/>
+        <Button Text="Choose custom image"
+                Command="{Binding PickImageCommand}"/>
+        <Image Source="{Binding CustomImage}"
+               HeightRequest="150"/>
+    </VerticalStackLayout>
+</ContentPage>

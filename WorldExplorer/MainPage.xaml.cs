@@ -16,6 +16,8 @@ namespace WorldExplorer
             InitializeComponent();
             _viewModel = new ExploreViewModel();
             BindingContext = _viewModel;
+            AppSettings settings = new StorageService().LoadSettings();
+            SettingsViewModel.ApplyTheme(settings.Theme);
         }
 
         protected override async void OnAppearing()
@@ -59,7 +61,7 @@ namespace WorldExplorer
 
         private async void Settings_Clicked(object sender, EventArgs e)
         {
-            //await Navigation.PushAsync(new SettingsPage());
+            await Navigation.PushAsync(new SettingsPage());
         }
 
         private async void CountriesViewModel_SelectionChanged(object sender, SelectionChangedEventArgs e)
