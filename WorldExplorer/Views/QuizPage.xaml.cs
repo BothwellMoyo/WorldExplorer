@@ -4,7 +4,8 @@ namespace WorldExplorer.Views;
 
 public partial class QuizPage : ContentPage
 {
-	QuizViewModel _viewModel;
+	private QuizViewModel _viewModel;
+	private bool _hasStarted;
 	public QuizPage()
 	{
 		InitializeComponent();
@@ -16,6 +17,17 @@ public partial class QuizPage : ContentPage
     protected async override void OnAppearing()
     {
         base.OnAppearing();
-		await _viewModel.StartQuiz();
+		await EnsureQuizStartedAsync();
     }
+	
+	//making sure quiz started when page loads
+	public async Task EnsureQuizStartedAsync()
+	{
+		if (_hasStarted)
+			return;
+		_hasStarted = true;
+		//start the quiz
+		await _viewModel.StartQuiz();
+	}
+    
 }

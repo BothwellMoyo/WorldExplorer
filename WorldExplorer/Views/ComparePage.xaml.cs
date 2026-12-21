@@ -5,6 +5,7 @@ namespace WorldExplorer.Views;
 public partial class ComparePage : ContentPage
 {
     CompareViewModel _viewModel;
+    private bool _isInitialized;
 	public ComparePage()
 	{
 		InitializeComponent();
@@ -16,7 +17,7 @@ public partial class ComparePage : ContentPage
     protected async override void OnAppearing()
     {
         base.OnAppearing();
-        await _viewModel.LoadAsync();
+        await EnsureComparePageLoads();
     }
 
     private void PickerA_SelectedIndexChanged(object sender, EventArgs e)
@@ -27,5 +28,11 @@ public partial class ComparePage : ContentPage
     private void PickerB_SelectedIndexChanged(object sender, EventArgs e)
     {
         _viewModel.ChooseB(PickerB.SelectedIndex);
+    }
+    public async Task EnsureComparePageLoads()
+    {
+        if (_isInitialized) return;
+        _isInitialized = true;
+        await _viewModel.LoadAsync();
     }
 }

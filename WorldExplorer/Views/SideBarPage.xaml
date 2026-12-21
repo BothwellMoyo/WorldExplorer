@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WorldExplorer.Views.SideBarPage"
              Title="World Explorer">
+    
     <Grid x:Name="BaseGrid"
           ColumnDefinitions="180,*"
           ColumnSpacing="0">
