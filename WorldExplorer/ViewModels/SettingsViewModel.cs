@@ -84,7 +84,7 @@ namespace WorldExplorer.ViewModels
             }
         }
         //custom image rebuilds full path of image when it loads
-        public ImageSource? CustomeImage
+        public ImageSource? CustomImage
         {
             get
             {
@@ -130,7 +130,7 @@ namespace WorldExplorer.ViewModels
                 _settings.CustomImagePath = newName;
                 _storage.SaveSettings(_settings);
                 //updates the page with a new image
-                OnPropertyChanged();
+                OnPropertyChanged(nameof(CustomImage));
             }
             catch(Exception e)
             {

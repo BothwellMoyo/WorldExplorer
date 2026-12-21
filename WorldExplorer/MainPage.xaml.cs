@@ -83,5 +83,13 @@ namespace WorldExplorer
             Country country = (Country)button.BindingContext;
             _viewModel.ToggleFavourite(country);
         }
+
+        public async Task EnsureLoadedAsync()
+        {
+            //loads the countries and settings so if region picker isnt updated
+            //afterward it can stay out of sync on first load
+            await _viewModel.LoadAsync();
+            RegionPicker.SelectedIndex = RegionPicker.Items.IndexOf(_viewModel.SelectedRegion);
+        }
     }
 }

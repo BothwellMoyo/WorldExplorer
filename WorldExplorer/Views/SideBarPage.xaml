@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorldExplorer.Views.SideBarPage"
+             Title="World Explorer">
+    <Grid x:Name="BaseGrid"
+          ColumnDefinitions="180,*"
+          ColumnSpacing="0">
+        <!--Collapsible Sidebar-->
+        <Border x:Name="SidebarPanel"
+                Grid.Column="0"
+                Padding="10"
+                StrokeThickness="0">
+            <Grid RowDefinitions="Auto,*,Auto"
+                  RowSpacing="16">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="World Explorer"
+                           FontAttributes="Bold"
+                           FontSize="15"
+                           VerticalOptions="Center"/>
+                    <Button Grid.Column="1"
+                            Text="X"
+                            x:Name="ToggleSideBar"
+                            Clicked="ToggleSideBar_Clicked"
+                            BackgroundColor="Transparent"
+                            TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"
+                            Padding="8,4"/>
+                </Grid>
+                <!--Navigation Buttons-->
+                <VerticalStackLayout Grid.Row="1"
+                                     Spacing="10">
+                    <Button Text="Main Page"
+                            x:Name="MainPageBtn"
+                            Clicked="MainPage_Clicked"
+                            HorizontalOptions="Fill"
+                            CornerRadius="10"/>
+                    <Button Text="Quiz Page"
+                            x:Name="QuizPageBtn"
+                            Clicked="QuizPage_Clicked"
+                            CornerRadius="10"/>
+                    <Button Text="Compare Page"
+                            x:Name="ComparePageBtn"
+                            Clicked="ComparePage_Clicked"
+                            CornerRadius="10"/>
+                </VerticalStackLayout>
+                <!--Custom image area and settings area-->
+                <HorizontalStackLayout Grid.Row="2"
+                                       Spacing="10"
+                                       VerticalOptions="Center">
+                    <Border StrokeShape="RoundRectangle 18"
+                            StrokeThickness="0"
+                            HeightRequest="35"
+                            WidthRequest="35"
+                            VerticalOptions="Center">
+                        <Image x:Name="SidebarAvatar"
+                               Aspect="AspectFill"/>
+                    </Border>
+                    <Button Text="Settings"
+                            x:Name="SettingsPageBtn"
+                            Clicked="SettingsPage_Clicked"
+                            CornerRadius="10"
+                            Padding="12,6"/>
+                </HorizontalStackLayout>
+            </Grid>
+        </Border>
+        <!--Right side: Active page area-->
+        <Grid Grid.Column="1"
+              RowDefinitions="Auto,*">
+            <HorizontalStackLayout Padding="12,8"
+                                   Spacing="10"
+                                   BackgroundColor="{AppThemeBinding Light=#F4F6F9, Dark=#121417}">
+                <Button x:Name="OpenSideBarBtn"
+                        Text="☰ Menu"
+                        IsVisible="False"
+                        Clicked="ToggleSideBar_Clicked"
+                        CornerRadius="10"
+                        Padding="10,6"/>
+                <Label x:Name="PageTitleLbl"
+                       Text="Explore"
+                       FontAttributes="Bold"
+                       FontSize="15"
+                       VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+            <ContentView x:Name="PageHost"
+                         Grid.Row="1"/>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WorldExplorer.Views.SettingsPage"
              Title="SettingsPage">
+    <ScrollView>
     <VerticalStackLayout Padding="15"
                          Spacing="10">
         <Label Text="Default Theme"/>
@@ -47,4 +48,5 @@
         <Image Source="{Binding CustomImage}"
                HeightRequest="150"/>
     </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
