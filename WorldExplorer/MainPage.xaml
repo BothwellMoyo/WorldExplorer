@@ -3,79 +3,141 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WorldExplorer.MainPage"
              Title="World Explorer">
-    
+
+    <!--
+        Color Token Reference (AppThemeBinding):
+          Backdrop:       Light=Gainsboro      | Dark=#121417
+          Surface/Card:   Light=WhiteSmoke     | Dark=#181B20
+          Control Fill:   Light=Gainsboro      | Dark=#262B33
+          Border/Stroke:  Light=Silver         | Dark=#2A2F3A
+          Primary Text:   Light=MidnightBlue   | Dark=#F9FAFB
+          Secondary Text: Light=DimGray        | Dark=#CBD5E1
+          Muted Icon:     Light=Gray           | Dark=#9CA3AF
+          Accent Text:    Light=RoyalBlue      | Dark=#93C5FD
+          Accent Fill:    Light=LightSteelBlue | Dark=#1E293B
+    -->
+
     <!--binding controls for the view model properties
     Three sort buttons all using the sort command and passes each as a CommandParameter-->
-    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*"
-          Padding="10"
-          RowSpacing="8">
-        <SearchBar Placeholder="Search by name"
-           Text="{Binding SearchText}"/>
-        <Picker x:Name="RegionPicker"
-                Grid.Row="1"
-                Title="Region"
-                SelectedIndexChanged="RegionPicker_SelectedIndexChanged">
-            <Picker.Items>
-                <x:String>All</x:String>
-                <x:String>Africa</x:String>
-                <x:String>Americas</x:String>
-                <x:String>Antarctic</x:String>
-                <x:String>Asia</x:String>
-                <x:String>Europe</x:String>
-                <x:String>Oceania</x:String>
-            </Picker.Items>
-        </Picker>
-        <HorizontalStackLayout Grid.Row="2"
-                               Spacing="8"
-                               HorizontalOptions="Center">
-            <Button x:Name="Name"
-                    Text="Name"
-                    Command="{Binding SortCommand}"
-                    CommandParameter="Name"/>
-            <Button x:Name="Population"
-                    Text="Population"
-                    Command="{Binding SortCommand}"
-                    CommandParameter="Population"/>
-            <Button x:Name="Area"
-                    Text="Area"
-                    Command="{Binding SortCommand}"
-                    CommandParameter="Area"/>
-        </HorizontalStackLayout>
-        <HorizontalStackLayout Grid.Row="3"
-                               Spacing="8">
-            <Button Text="Quiz"
-                    x:Name="Quiz"
-                    Clicked="Quiz_Clicked"/>
-            <Button Text="Compare"
-                    x:Name="Compare"
-                    Clicked="Compare_Clicked"/>
-            <Button Text="Settings"
-                    x:Name="Settings"
-                    Clicked="Settings_Clicked"/>
-            <Label Text="{Binding StatusText}" VerticalOptions="Center"/>
-        </HorizontalStackLayout>
+    <ContentPage.Resources>
+        <Style x:Key="FilterCardStyle" TargetType="Border">
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="StrokeThickness" Value="1"/>
+            <Setter Property="StrokeShape" Value="RoundRectangle 12"/>
+            <Setter Property="Stroke" Value="{AppThemeBinding Light=Silver, Dark=SlateGray}"/>
+            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=WhiteSmoke, Dark=DarkSlateGray}"/>
+        </Style>
+
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=LightSteelBlue, Dark=SteelBlue}"/>
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=RoyalBlue, Dark=LightSkyBlue}"/>
+        </Style>
+    </ContentPage.Resources>
+    <Grid RowDefinitions="Auto,*"
+          Padding="12"
+          RowSpacing="10">
+
+        <Border Grid.Row="0" Style="{StaticResource FilterCardStyle}">
+            <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+                  RowSpacing="8">
+                <SearchBar Placeholder="Search by name"
+                           Text="{Binding SearchText}"
+                           TextColor="{AppThemeBinding Light=MidnightBlue, Dark=White}"
+                           PlaceholderColor="{AppThemeBinding Light=DimGray, Dark=LightGray}"
+                           BackgroundColor="{AppThemeBinding Light=Gainsboro, Dark=DimGray}"/>
+
+                <Picker x:Name="RegionPicker"
+                        Grid.Row="1"
+                        Title="Region"
+                        TitleColor="{AppThemeBinding Light=DimGray, Dark=LightGray}"
+                        TextColor="{AppThemeBinding Light=MidnightBlue, Dark=White}"
+                        BackgroundColor="{AppThemeBinding Light=Gainsboro, Dark=DimGray}"
+                        SelectedIndexChanged="RegionPicker_SelectedIndexChanged">
+                    <Picker.Items>
+                        <x:String>All</x:String>
+                        <x:String>Africa</x:String>
+                        <x:String>Americas</x:String>
+                        <x:String>Antarctic</x:String>
+                        <x:String>Asia</x:String>
+                        <x:String>Europe</x:String>
+                        <x:String>Oceania</x:String>
+                    </Picker.Items>
+                </Picker>
+
+                <HorizontalStackLayout Grid.Row="2"
+                                       Spacing="8"
+                                       HorizontalOptions="Center">
+                    <Button x:Name="Name"
+                            Text="Name"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Command="{Binding SortCommand}"
+                            CommandParameter="Name"/>
+                    <Button x:Name="Population"
+                            Text="Population"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Command="{Binding SortCommand}"
+                            CommandParameter="Population"/>
+                    <Button x:Name="Area"
+                            Text="Area"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Command="{Binding SortCommand}"
+                            CommandParameter="Area"/>
+                </HorizontalStackLayout>
+            </Grid>
+        </Border>
+
         <!--Collection view repeats datatemplate once for every country in countries
         will bind the countries properties within it-->
-        <CollectionView Grid.Row="4"
+        <CollectionView Grid.Row="1"
                         x:Name="CountriesViewModel"
                         ItemsSource="{Binding Countries}"
                         SelectionMode="Single"
                         SelectionChanged="CountriesViewModel_SelectionChanged">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8"/>
+            </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Grid ColumnDefinitions="60,*,Auto">
-                        <Image Source="{Binding FlagUrl}"/>
-                        <VerticalStackLayout Grid.Column="1">
-                            <Label Text="{Binding DisplayName}"
-                                   FontAttributes="Bold"/>
-                            <Label Text="{Binding CapitalText}"/>
-                            <Label Text="{Binding PopulationText}"/>
-                        </VerticalStackLayout>
-                        <Button Grid.Column="2"
-                                Text="{Binding FavText}"
-                                x:Name="Favourite"
-                                Clicked="Favourite_Clicked"/>
-                    </Grid>
+                    <Border Padding="12"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            Stroke="{AppThemeBinding Light=Silver, Dark=SlateGray}"
+                            BackgroundColor="{AppThemeBinding Light=WhiteSmoke, Dark=DarkSlateGray}">
+                        <Grid ColumnDefinitions="60,*,Auto"
+                              ColumnSpacing="12"
+                              VerticalOptions="Center">
+                            <Image Source="{Binding FlagUrl}"
+                                   HeightRequest="40"
+                                   Aspect="AspectFit"
+                                   VerticalOptions="Center"/>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="2"
+                                                 VerticalOptions="Center">
+                                <Label Text="{Binding DisplayName}"
+                                       FontAttributes="Bold"
+                                       FontSize="15"
+                                       TextColor="{AppThemeBinding Light=MidnightBlue, Dark=White}"/>
+                                <Label Text="{Binding CapitalText}"
+                                       FontSize="13"
+                                       TextColor="{AppThemeBinding Light=DimGray, Dark=LightGray}"/>
+                                <Label Text="{Binding PopulationText}"
+                                       FontSize="13"
+                                       TextColor="{AppThemeBinding Light=DimGray, Dark=LightGray}"/>
+                            </VerticalStackLayout>
+                            <Button Grid.Column="2"
+                                    Text="{Binding FavText}"
+                                    x:Name="Favourite"
+                                    VerticalOptions="Center"
+                                    CornerRadius="8"
+                                    Padding="12,6"
+                                    BackgroundColor="{AppThemeBinding Light=LightSteelBlue, Dark=SteelBlue}"
+                                    TextColor="{AppThemeBinding Light=RoyalBlue, Dark=LightSkyBlue}"
+                                    Clicked="Favourite_Clicked"/>
+                        </Grid>
+                    </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>

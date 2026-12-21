@@ -2,51 +2,128 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WorldExplorer.Views.SettingsPage"
-             Title="SettingsPage">
+             Title="SettingsPage"
+             BackgroundColor="{AppThemeBinding Light=Gainsboro,Dark=Black}">
+<!--
+  Color Token Reference (AppThemeBinding):
+  Backdrop:       Light=Gainsboro      | Dark=Black
+  Surface/Card:   Light=WhiteSmoke     | Dark=DarkSlateGray
+  Control Fill:   Light=Gainsboro      | Dark=DimGray
+  Border/Stroke:  Light=Silver         | Dark=SlateGray
+  Primary Text:   Light=MidnightBlue   | Dark=White
+  Secondary Text: Light=DimGray        | Dark=LightGray
+  Accent Text:    Light=RoyalBlue      | Dark=LightSkyBlue
+  Accent Fill:    Light=LightSteelBlue | Dark=SteelBlue
+-->
+    <ContentPage.Resources>
+        <!--Style for the borders using app binding-->
+        <Style x:Key="CardStyle"
+               TargetType="Border">
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="StrokeThickness" Value="1"/>
+            <Setter Property="StrokeShape" Value="RoundRectangle 12"/>
+            <Setter Property="Stroke" Value="{AppThemeBinding Light=Silver,Dark=SlateGray}"/>
+            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=WhiteSmoke,Dark=DarkSlateGray}"/>
+        </Style>
+        <!--Style for the Labels using app theme binding-->
+        <Style x:Key="LabelStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=MidnightBlue,Dark=White}"/>
+        </Style>
+        <!--Style for the pickers using app theme binding-->
+        <Style x:Key="PickerStyle" TargetType="Picker">
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=DimGray,Dark=LightGray}"/>
+            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=Gainsboro, Dark=DimGray}"/>
+        </Style>
+    </ContentPage.Resources>
     <ScrollView>
-    <VerticalStackLayout Padding="15"
-                         Spacing="10">
-        <Label Text="Default Theme"/>
-        <Picker x:Name="ThemePicker"
-                SelectedIndexChanged="ThemePicker_SelectedIndexChanged">
-            <Picker.Items>
-                <x:String>System</x:String>
-                <x:String>Light</x:String>
-                <x:String>Dark</x:String>
-            </Picker.Items>
-        </Picker>
-        <Label Text="Default Region"/>
-        <Picker x:Name="RegionPicker"
-                SelectedIndexChanged="RegionPicker_SelectedIndexChanged">
-            <Picker.Items>
-                <x:String>All</x:String>
-                <x:String>Africa</x:String>
-                <x:String>Americas</x:String>
-                <x:String>Antarctic</x:String>
-                <x:String>Asia</x:String>
-                <x:String>Europe</x:String>
-                <x:String>Oceania</x:String>
-            </Picker.Items>
-        </Picker>
-        <Label Text="Default Sort"/>
-        <Picker x:Name="SortPicker"
-                SelectedIndexChanged="SortPicker_SelectedIndexChanged">
-            <Picker.Items>
-                <x:String>Name</x:String>
-                <x:String>Population</x:String>
-                <x:String>Area</x:String>
-            </Picker.Items>
-        </Picker>
-        <Label Text="{Binding QuizLength,StringFormat='Quiz Length: {0} questions'}"/>
-        <Stepper x:Name="QuizStepper"
-                 Minimum="3"
-                 Maximum="20"
-                 Increment="1"
-                 ValueChanged="QuizStepper_ValueChanged"/>
-        <Button Text="Choose custom image"
-                Command="{Binding PickImageCommand}"/>
-        <Image Source="{Binding CustomImage}"
-               HeightRequest="150"/>
-    </VerticalStackLayout>
+        <VerticalStackLayout Padding="15"
+                             Spacing="15">
+            <Border Style="{StaticResource CardStyle}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Preferences"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=RoyalBlue, Dark=LightSkyBlue}"/>
+                    <Label Text="Default Theme"
+                           Style="{StaticResource LabelStyle}"/>
+                    <Picker x:Name="ThemePicker"
+                            Style="{StaticResource PickerStyle}"
+                            SelectedIndexChanged="ThemePicker_SelectedIndexChanged">
+                        <Picker.Items>
+                            <x:String>System</x:String>
+                            <x:String>Light</x:String>
+                            <x:String>Dark</x:String>
+                        </Picker.Items>
+                    </Picker>
+                    <Label Text="Default Region"
+                           Style="{StaticResource LabelStyle}"/>
+                    <Picker x:Name="RegionPicker"
+                            Style="{StaticResource PickerStyle}"
+                            SelectedIndexChanged="RegionPicker_SelectedIndexChanged">
+                        <Picker.Items>
+                            <x:String>All</x:String>
+                            <x:String>Africa</x:String>
+                            <x:String>Americas</x:String>
+                            <x:String>Antarctic</x:String>
+                            <x:String>Asia</x:String>
+                            <x:String>Europe</x:String>
+                            <x:String>Oceania</x:String>
+                        </Picker.Items>
+                    </Picker>
+                    <Label Text="Default Sort"
+                           Style="{StaticResource LabelStyle}"/>
+                    <Picker x:Name="SortPicker"
+                            Style="{StaticResource PickerStyle}"
+                            SelectedIndexChanged="SortPicker_SelectedIndexChanged">
+                        <Picker.Items>
+                            <x:String>Name</x:String>
+                            <x:String>Population</x:String>
+                            <x:String>Area</x:String>
+                        </Picker.Items>
+                    </Picker>
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="12"
+                          Margin="0,4,0,0">
+                        <Label Text="{Binding QuizLength,StringFormat='Quiz Length: {0} questions'}"
+                               Style="{StaticResource LabelStyle}"
+                               VerticalOptions="Center"/>
+                        <Stepper Grid.Column="1"
+                                 x:Name="QuizStepper"
+                                 Minimum="3"
+                                 Maximum="20"
+                                 Increment="1"
+                                 ValueChanged="QuizStepper_ValueChanged"
+                                 BackgroundColor="{AppThemeBinding Light=Gainsboro, Dark=DimGray}"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Profile Avatar"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=RoyalBlue,Dark=LightSkyBlue}"/>
+                    <Button Text="Choose custom image"
+                            Command="{Binding PickImageCommand}"
+                            CornerRadius="10"
+                            Padding="14,10"
+                            BackgroundColor="{AppThemeBinding Light=LightSteelBlue, Dark=SteelBlue}"
+                            TextColor="{AppThemeBinding Light=RoyalBlue, Dark=LightSkyBlue}"
+                            FontAttributes="Bold"/>
+                    <Border StrokeShape="RoundRectangle 12"
+                            StrokeThickness="1"
+                            Stroke="{AppThemeBinding Light=Silver, Dark=SlateGray}"
+                            BackgroundColor="{AppThemeBinding Light=Gainsboro, Dark=DimGray}"
+                            HorizontalOptions="Center"
+                            Padding="4">
+                        <Image Source="{Binding CustomImage}"
+                               HeightRequest="150"
+                               Aspect="AspectFill"/>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

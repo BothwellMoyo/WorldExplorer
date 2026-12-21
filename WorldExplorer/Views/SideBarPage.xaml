@@ -4,6 +4,18 @@
              x:Class="WorldExplorer.Views.SideBarPage"
              Title="World Explorer"
              BackgroundColor="{AppThemeBinding Light=Gainsboro, Dark=#121417}">
+    <!--
+     Color Token Reference (AppThemeBinding):
+       Backdrop:       Light=Gainsboro      | Dark=#121417
+       Surface/Card:   Light=WhiteSmoke     | Dark=#181B20
+       Control Fill:   Light=Gainsboro      | Dark=#262B33
+       Border/Stroke:  Light=Silver         | Dark=#2A2F3A
+       Primary Text:   Light=MidnightBlue   | Dark=#F9FAFB
+       Secondary Text: Light=DimGray        | Dark=#CBD5E1
+       Muted Icon:     Light=Gray           | Dark=#9CA3AF
+       Accent Text:    Light=RoyalBlue      | Dark=#93C5FD
+       Accent Fill:    Light=LightSteelBlue | Dark=#1E293B
+ -->
     <ContentPage.Resources>
         <Style x:Key="NavButtonStyle"
                TargetType="Button">
