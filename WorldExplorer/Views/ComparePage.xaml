@@ -2,46 +2,74 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WorldExplorer.Views.ComparePage"
-             Title="ComparePage">
-    <Grid Padding="15"
+             Title="ComparePage"
+             BackgroundColor="{AppThemeBinding Light=Gainsboro,Dark=Black}">
+    <ContentPage.Resources>
+        <Style x:Key="BorderStyle"
+               TargetType="Border">
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="StrokeThickness" Value="1"/>
+            <Setter Property="StrokeShape" Value="RoundRectangle 12"/>
+            <Setter Property="Stroke" Value="{AppThemeBinding Light=Silver,Dark=SlateGray}"/>
+            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=WhiteSmoke,Dark=DarkSlateGray}"/>
+        </Style>
+        <Style x:Key="PickerStyle"
+               TargetType="Picker">
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=DimGray, Dark=White}"/>
+            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=Gainsboro,Dark=DimGray}"/>
+        </Style>
+    </ContentPage.Resources>
+    <Border Style="{StaticResource BorderStyle}">
+        <Grid Margin="12"
           RowDefinitions="Auto,Auto,Auto,Auto,Auto"
           ColumnDefinitions="*,*"
           ColumnSpacing="10"
           RowSpacing="7">
-        <Picker Grid.Row="0" 
-                Grid.Column="0" 
-                Title="Country A"
-                ItemsSource="{Binding CountryNames}"
-                x:Name="PickerA"
-                SelectedIndexChanged="PickerA_SelectedIndexChanged"/>
+            <Picker Grid.Row="0" 
+                    Grid.Column="0" 
+                    Title="Country A"
+                    ItemsSource="{Binding CountryNames}"
+                    x:Name="PickerA"
+                    SelectedIndexChanged="PickerA_SelectedIndexChanged"
+                    Style="{StaticResource PickerStyle}"/>
 
-        <Picker Grid.Row="0" 
-                Grid.Column="1" 
-                Title="Country B"
-                ItemsSource="{Binding CountryNames}"
-                x:Name="PickerB"
-                SelectedIndexChanged="PickerB_SelectedIndexChanged"/>
-        <Label Grid.Row="1"
-               Grid.Column="0"
-               Text="{Binding CountryA.CapitalText,StringFormat='Capital {0}'}"/>
-        <Label Grid.Row="1"
-               Grid.Column="1"
-               Text="{Binding CountryB.CapitalText,StringFormat='Capital {0}'}"/>
-        <Label Grid.Row="2"
-                Grid.Column="0"
-                Text="{Binding CountryA.PopulationText,StringFormat='Population {0}'}"/>
-        <Label Grid.Row="2"
-                Grid.Column="1"
-                Text="{Binding CountryB.PopulationText,StringFormat='Population {0}'}"/>
-        <Label Grid.Row="3"
-                Grid.Column="0"
-                Text="{Binding CountryA.AreaText,StringFormat='Area {0}'}"/>
-        <Label Grid.Row="3"
-               Grid.Column="1"
-                Text="{Binding CountryB.AreaText,StringFormat='Area {0}'}"/>
-        <Label Grid.Row="4"
-               Grid.ColumnSpan="2"
-               Text="{Binding Summary}"
-               FontAttributes="Bold"/>
-    </Grid>
+            <Picker Grid.Row="0" 
+                    Grid.Column="1" 
+                    Title="Country B"
+                    ItemsSource="{Binding CountryNames}"
+                    x:Name="PickerB"
+                    SelectedIndexChanged="PickerB_SelectedIndexChanged"
+                    Style="{StaticResource PickerStyle}"/>
+            
+            <Label Grid.Row="1"
+                   Grid.Column="0"
+                   Text="{Binding CountryA.CapitalText,StringFormat='Capital {0}'}"
+                   TextColor="{AppThemeBinding Light=MidnightBlue,Dark=White}"/>
+            <Label Grid.Row="1"
+                   Grid.Column="1"
+                   Text="{Binding CountryB.CapitalText,StringFormat='Capital {0}'}"
+                   TextColor="{AppThemeBinding Light=MidnightBlue,Dark=White}"/>
+            <Label Grid.Row="2"
+                   Grid.Column="0"
+                   Text="{Binding CountryA.PopulationText,StringFormat='Population {0}'}"
+                   TextColor="{AppThemeBinding Light=MidnightBlue,Dark=White}"/>
+            <Label Grid.Row="2"
+                   Grid.Column="1"
+                   Text="{Binding CountryB.PopulationText,StringFormat='Population {0}'}"
+                   TextColor="{AppThemeBinding Light=MidnightBlue,Dark=White}"/>
+            <Label Grid.Row="3"
+                   Grid.Column="0"
+                   Text="{Binding CountryA.AreaText,StringFormat='Area {0}'}"
+                   TextColor="{AppThemeBinding Light=MidnightBlue,Dark=White}"/>
+            <Label Grid.Row="3"
+                   Grid.Column="1"
+                   Text="{Binding CountryB.AreaText,StringFormat='Area {0}'}"
+                   TextColor="{AppThemeBinding Light=MidnightBlue,Dark=White}"/>
+            <Label Grid.Row="4"
+                   Grid.ColumnSpan="2"
+                   Text="{Binding Summary}"
+                   FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light=RoyalBlue,Dark=LightSkyBlue}"/>
+        </Grid>
+    </Border>
 </ContentPage>

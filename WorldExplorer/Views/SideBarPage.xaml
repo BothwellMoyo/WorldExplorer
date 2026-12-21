@@ -3,18 +3,18 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WorldExplorer.Views.SideBarPage"
              Title="World Explorer"
-             BackgroundColor="{AppThemeBinding Light=Gainsboro, Dark=#121417}">
+             BackgroundColor="{AppThemeBinding Light=Gainsboro, Dark=Black}">
     <!--
      Color Token Reference (AppThemeBinding):
-       Backdrop:       Light=Gainsboro      | Dark=#121417
-       Surface/Card:   Light=WhiteSmoke     | Dark=#181B20
-       Control Fill:   Light=Gainsboro      | Dark=#262B33
-       Border/Stroke:  Light=Silver         | Dark=#2A2F3A
-       Primary Text:   Light=MidnightBlue   | Dark=#F9FAFB
-       Secondary Text: Light=DimGray        | Dark=#CBD5E1
-       Muted Icon:     Light=Gray           | Dark=#9CA3AF
-       Accent Text:    Light=RoyalBlue      | Dark=#93C5FD
-       Accent Fill:    Light=LightSteelBlue | Dark=#1E293B
+       Backdrop:       Light=Gainsboro      | Dark=Black
+       Surface/Card:   Light=WhiteSmoke     | Dark=DarkSlateGray
+       Control Fill:   Light=Gainsboro      | Dark=DimGray
+       Border/Stroke:  Light=Silver         | Dark=SlateGray
+       Primary Text:   Light=MidnightBlue   | Dark=White
+       Secondary Text: Light=DimGray        | Dark=LightGray
+       Muted Icon:     Light=Gray           | Dark=Silver
+       Accent Text:    Light=RoyalBlue      | Dark=LightSkyBlue
+       Accent Fill:    Light=LightSteelBlue | Dark=SteelBlue
  -->
     <ContentPage.Resources>
         <Style x:Key="NavButtonStyle"
@@ -30,7 +30,7 @@
             <Setter Property="BackgroundColor"
                     Value="Transparent"/>
             <Setter Property="TextColor"
-                    Value="{AppThemeBinding Light=DimGray, Dark=#CBD5E1}"/>
+                    Value="{AppThemeBinding Light=DimGray, Dark=LightGray}"/>
         </Style>
         <Style x:Key="ActiveNavButton"
                TargetType="Button"
@@ -38,9 +38,9 @@
             <Setter Property="FontAttributes"
                     Value="Bold"/>
             <Setter Property="BackgroundColor"
-                    Value="{AppThemeBinding Light=LightSteelBlue, Dark=#1E293B}"/>
+                    Value="{AppThemeBinding Light=LightSteelBlue, Dark=SteelBlue}"/>
             <Setter Property="TextColor"
-                    Value="{AppThemeBinding Light=RoyalBlue, Dark=#93C5FD}"/>
+                    Value="{AppThemeBinding Light=RoyalBlue, Dark=LightSkyBlue}"/>
         </Style>
     </ContentPage.Resources>
     <Grid x:Name="BaseGrid"
@@ -51,7 +51,7 @@
                 Grid.Column="0"
                 Padding="12,16"
                 StrokeThickness="0"
-                BackgroundColor="{AppThemeBinding Light=WhiteSmoke, Dark=#181B20}">
+                BackgroundColor="{AppThemeBinding Light=WhiteSmoke, Dark=DarkSlateGray}">
             <Grid RowDefinitions="Auto,*,Auto"
                   RowSpacing="16">
                 <Grid ColumnDefinitions="*,Auto">
@@ -59,13 +59,13 @@
                            FontAttributes="Bold"
                            FontSize="15"
                            VerticalOptions="Center"
-                           TextColor="{AppThemeBinding Light=MidnightBlue, Dark=#F9FAFB}"/>
+                           TextColor="{AppThemeBinding Light=MidnightBlue, Dark=White}"/>
                     <Button Grid.Column="1"
                             Text="X"
                             x:Name="ToggleSideBar"
                             Clicked="ToggleSideBar_Clicked"
                             BackgroundColor="Transparent"
-                            TextColor="{AppThemeBinding Light=Gray, Dark=#9CA3AF}"
+                            TextColor="{AppThemeBinding Light=Gray, Dark=Silver}"
                             Padding="8,4"/>
                 </Grid>
                 <!--Navigation Buttons-->
@@ -102,8 +102,8 @@
                             CornerRadius="10"
                             Padding="12,6"
                             HorizontalOptions="Fill"
-                            BackgroundColor="{AppThemeBinding Light=Gainsboro, Dark=#262B33}"
-                            TextColor="{AppThemeBinding Light=MidnightBlue, Dark=#F9FAFB}"/>
+                            BackgroundColor="{AppThemeBinding Light=Gainsboro, Dark=DimGray}"
+                            TextColor="{AppThemeBinding Light=MidnightBlue, Dark=White}"/>
                 </HorizontalStackLayout>
             </Grid>
         </Border>
@@ -112,7 +112,7 @@
               RowDefinitions="Auto,*">
             <HorizontalStackLayout Padding="12,8"
                                    Spacing="10"
-                                   BackgroundColor="{AppThemeBinding Light=WhiteSmoke, Dark=#181B20}"
+                                   BackgroundColor="{AppThemeBinding Light=WhiteSmoke, Dark=DarkSlateGray}"
                                    VerticalOptions="Center">
                 <Button x:Name="OpenSideBarBtn"
                         Text="☰ Menu"
@@ -120,14 +120,14 @@
                         Clicked="ToggleSideBar_Clicked"
                         CornerRadius="10"
                         Padding="10,6"
-                        BackgroundColor="{AppThemeBinding Light=Gainsboro, Dark=#262B33}"
-                        TextColor="{AppThemeBinding Light=MidnightBlue, Dark=#F9FAFB}"/>
+                        BackgroundColor="{AppThemeBinding Light=Gainsboro, Dark=DimGray}"
+                        TextColor="{AppThemeBinding Light=MidnightBlue, Dark=White}"/>
                 <Label x:Name="PageTitleLbl"
                        Text="Explore"
                        FontAttributes="Bold"
                        FontSize="15"
                        VerticalOptions="Center"
-                       TextColor="{AppThemeBinding Light=MidnightBlue, Dark=#F9FAFB}"/>
+                       TextColor="{AppThemeBinding Light=MidnightBlue, Dark=White}"/>
             </HorizontalStackLayout>
             <ContentView x:Name="PageHost"
                          Grid.Row="1"

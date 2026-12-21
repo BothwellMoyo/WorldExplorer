@@ -11,6 +11,9 @@ namespace WorldExplorer
 
         //connecting the xaml to the exploreviewmodel.cs
         private ExploreViewModel _viewModel;
+        //raised when a user taps a country so side bar can open the details page
+        public event Action<Country>? CountrySelected;
+
         public MainPage()
         {
             InitializeComponent();
@@ -70,11 +73,11 @@ namespace WorldExplorer
             {
                 return;
             }
-            //changing the event object into a country object
+            //grab the selected country, clear the highlight so it can be tapped again
+            //and notifiying sidebarpage
             Country country = (Country)e.CurrentSelection[0];
             CountriesViewModel.SelectedItem = null;
-            //going to the details page for that country
-            await Navigation.PushAsync(new DetailPage(country));
+            CountrySelected?.Invoke(country);
         }
 
         private void Favourite_Clicked(object sender, EventArgs e)
@@ -91,5 +94,6 @@ namespace WorldExplorer
             await _viewModel.LoadAsync();
             RegionPicker.SelectedIndex = RegionPicker.Items.IndexOf(_viewModel.SelectedRegion);
         }
+
     }
 }

@@ -19,10 +19,18 @@ public partial class SideBarPage : ContentPage
     public SideBarPage()
 	{
         InitializeComponent();
+        //listening for country taps from main page since pages are swapped inside pagehost
+        _mainPage.CountrySelected += OnCountrySelected;
         //loads in avatar and show in main page before it loads
         LoadSidebarAvatar();
         ShowPage(_mainPage, "Main Page");
 	}
+    //swaps detailpage into host area for the chosen country
+    private void OnCountrySelected(Country country)
+    {
+        DetailPage detailPage = new DetailPage(country);
+        ShowPage(detailPage, country.DisplayName ?? "Details");
+    }
     protected override async void OnAppearing()
     {
         base.OnAppearing();

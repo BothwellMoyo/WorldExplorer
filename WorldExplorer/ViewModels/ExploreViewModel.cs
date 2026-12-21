@@ -90,7 +90,7 @@ namespace WorldExplorer.ViewModels
 
             //load the user data and looping through all countries, setting isFavourite to true when the favaourite list contains 
             //its display name
-            UserData userdata = new UserData();
+            UserData userdata = _storage.LoadUserData();
             foreach (Country country in _allCountries)
             {
                 country.IsFavourite = userdata.Favourites.Contains(country.DisplayName);
@@ -116,20 +116,26 @@ namespace WorldExplorer.ViewModels
                     matches.Add(country);
                 }
             }
-            //sorting matches in the Observable collection based on the sort
-            switch (_sortBy)
-            {
-                case "Population":
-                    Countries = new ObservableCollection<Country>(matches.OrderByDescending(c => c.Population));
-                    break;
-                case "Area":
-                    Countries = new ObservableCollection<Country>(matches.OrderByDescending(c => c.Area));
-                    break;
-                default:
-                    Countries = new ObservableCollection<Country>(matches.OrderBy(c => c.DisplayName));
-                    break;
-            }
+            //getting the favourite countries into a list and the ones that are not in another
+            List<Country> favourites = new();
+            List<Country> others = new();
 
+            foreach (Country country in matches)
+            {
+                if (country.IsFavourite)
+                    favourites.Add(country);
+                else
+                    others.Add(country);
+            }
+            //getting the sorted list
+            favourites = SortList(favourites);
+            others = SortList(others);
+            List<Country> combined = new();
+            //combining the lists and adding them to the observable collection
+            //which automatically puts the favourited country on top using onproperty changed
+            combined.AddRange(favourites);
+            combined.AddRange(others);
+            Countries = new ObservableCollection<Country>(combined);            
             //showing results based on matches
             if (_allCountries.Count == 0)
             {
@@ -139,6 +145,20 @@ namespace WorldExplorer.ViewModels
             {
                 StatusText = Countries.Count + " Countries";
             }
+        }
+        private List<Country> SortList(List<Country> list)
+        {
+            //sorting the list by population, area, or name
+            switch (_sortBy)
+            {
+                case "Population":
+                    return list.OrderByDescending(c => c.Population).ToList();
+                case "Area":
+                    return list.OrderByDescending(c => c.Area).ToList();
+                default:
+                    return list.OrderBy(c => c.DisplayName).ToList();
+            }
+
         }
         //sorting countries when a sort button is pressed. stores the choice and refreshes
         private void SortCountries(string sortBy)
@@ -155,7 +175,7 @@ namespace WorldExplorer.ViewModels
             country.IsFavourite = !country.IsFavourite;
             //loading fresh userdata, if favourite is now true add the country's displayname to favourites
             //otherise removes it
-            UserData userdata = new UserData();
+            UserData userdata = _storage.LoadUserData();
             if (country.IsFavourite)
             {
                 userdata.Favourites.Add(country.DisplayName);
@@ -163,6 +183,7 @@ namespace WorldExplorer.ViewModels
             else userdata.Favourites.Remove(country.DisplayName);
             //saving it to the json file so it can be read later
             _storage.SaveUserData(userdata);
+            ApplyFilters();
         }
     }
 }
