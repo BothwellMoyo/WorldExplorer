@@ -85,17 +85,23 @@
                     </Picker>
                     <Grid ColumnDefinitions="*,Auto"
                           ColumnSpacing="12"
+                          HorizontalOptions="Fill"
                           Margin="0,4,0,0">
-                        <Label Text="{Binding QuizLength,StringFormat='Quiz Length: {0} questions'}"
+                        <Label Grid.Column="0"
+                               Text="{Binding QuizLength,StringFormat='Quiz Length: {0} questions'}"
                                Style="{StaticResource LabelStyle}"
-                               VerticalOptions="Center"/>
+                               VerticalOptions="Center"
+                               LineBreakMode="TailTruncation"/>
                         <Stepper Grid.Column="1"
                                  x:Name="QuizStepper"
                                  Minimum="3"
                                  Maximum="20"
                                  Increment="1"
-                                 ValueChanged="QuizStepper_ValueChanged"
-                                 BackgroundColor="{AppThemeBinding Light=Gainsboro, Dark=DimGray}"/>
+                                 WidthRequest="120"
+                                 HorizontalOptions="End"
+                                 VerticalOptions="Center"
+                                 BackgroundColor="{AppThemeBinding Light=Gainsboro, Dark=DimGray}"
+                                 ValueChanged="QuizStepper_ValueChanged"/>
                     </Grid>
                 </VerticalStackLayout>
             </Border>

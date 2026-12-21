@@ -2,49 +2,113 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WorldExplorer.Views.QuizPage"
-             Title="QuizPage">
-    <VerticalStackLayout Padding="15"
-                         Spacing="10">
-        <Label Text="{Binding ScoreText}"
-               FontSize="20"
-               FontAttributes="Bold"/>
-        <VerticalStackLayout IsVisible="{Binding IsPlaying}">
-            <Label Text="{Binding QuestionText}" FontSize="30"/>
-            <Button Text="{Binding Option1}"
-                    Command="{Binding AnswerCommand}"
-                    CommandParameter="{Binding Option1}"/>
-            <Button Text="{Binding Option2}"
-                    Command="{Binding AnswerCommand}"
-                    CommandParameter="{Binding Option2}"/>
-            <Button Text="{Binding Option3}"
-                    Command="{Binding AnswerCommand}"
-                    CommandParameter="{Binding Option3}"/>
-            <Button Text="{Binding Option4}"
-                    Command="{Binding AnswerCommand}"
-                    CommandParameter="{Binding Option4}"/>
-        </VerticalStackLayout>
-        <VerticalStackLayout IsVisible="{Binding IsFinished}">
-            <Label Text="{Binding Summary}"
+             Title="QuizPage"
+             BackgroundColor="{AppThemeBinding Light=Gainsboro, Dark=Black}">
+    <!--
+      Color Token Reference (AppThemeBinding):
+      Backdrop:       Light=Gainsboro      | Dark=Black
+      Surface/Card:   Light=WhiteSmoke     | Dark=DarkSlateGray
+      Control Fill:   Light=Gainsboro      | Dark=DimGray
+      Border/Stroke:  Light=Silver         | Dark=SlateGray
+      Primary Text:   Light=MidnightBlue   | Dark=White
+      Secondary Text: Light=DimGray        | Dark=LightGray
+      Accent Text:    Light=RoyalBlue      | Dark=LightSkyBlue
+      Accent Fill:    Light=LightSteelBlue | Dark=SteelBlue
+    -->
+    <ContentPage.Resources>
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="StrokeThickness" Value="1"/>
+            <Setter Property="StrokeShape" Value="RoundRectangle 12"/>
+            <Setter Property="Stroke" Value="{AppThemeBinding Light=Silver, Dark=SlateGray}"/>
+            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=WhiteSmoke, Dark=DarkSlateGray}"/>
+        </Style>
+
+        <Style x:Key="OptionButtonStyle" TargetType="Button">
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="14,12"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=LightSteelBlue, Dark=SteelBlue}"/>
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=RoyalBlue, Dark=LightSkyBlue}"/>
+        </Style>
+    </ContentPage.Resources>
+    <ScrollView>
+        <VerticalStackLayout Padding="15"
+                             Spacing="14">
+
+            <Label Text="{Binding ScoreText}"
                    FontSize="20"
-                   FontAttributes="Bold"/>
-            <Button Text="Play"
-                    FontSize="15"
-                    FontAttributes="Bold"
-                    Command="{Binding RestartCommand}"/>
-            <Label Text="Attempt history"
-                   FontAttributes="Bold"/>
-            <CollectionView HeightRequest="200"
-                            ItemsSource="{Binding History}">
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <HorizontalStackLayout Spacing="10" Padding="4">
-                            <Label Text="{Binding Date, StringFormat='{0:dd/MM/yyyy HH:mm}'}"/>
-                            <Label Text="{Binding Score, StringFormat='{Score: {0}}'}"/>
-                            <Label Text="{Binding Total, StringFormat='{Score: {0}}'}"/>
-                        </HorizontalStackLayout>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+                   FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light=RoyalBlue, Dark=LightSkyBlue}"/>
+
+            <Border Style="{StaticResource CardStyle}"
+                    IsVisible="{Binding IsPlaying}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{Binding QuestionText}"
+                           FontSize="26"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=MidnightBlue, Dark=White}"/>
+                    <Button Text="{Binding Option1}"
+                            Style="{StaticResource OptionButtonStyle}"
+                            Command="{Binding AnswerCommand}"
+                            CommandParameter="{Binding Option1}"/>
+                    <Button Text="{Binding Option2}"
+                            Style="{StaticResource OptionButtonStyle}"
+                            Command="{Binding AnswerCommand}"
+                            CommandParameter="{Binding Option2}"/>
+                    <Button Text="{Binding Option3}"
+                            Style="{StaticResource OptionButtonStyle}"
+                            Command="{Binding AnswerCommand}"
+                            CommandParameter="{Binding Option3}"/>
+                    <Button Text="{Binding Option4}"
+                            Style="{StaticResource OptionButtonStyle}"
+                            Command="{Binding AnswerCommand}"
+                            CommandParameter="{Binding Option4}"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}"
+                    IsVisible="{Binding IsFinished}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{Binding Summary}"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=MidnightBlue, Dark=White}"/>
+                    <Button Text="Play"
+                            FontSize="15"
+                            Style="{StaticResource OptionButtonStyle}"
+                            Command="{Binding RestartCommand}"/>
+                    <Label Text="Attempt history"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=RoyalBlue, Dark=LightSkyBlue}"/>
+                    <CollectionView HeightRequest="200"
+                                    ItemsSource="{Binding History}">
+                        <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="6"/>
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="10,8"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 8"
+                                        Stroke="{AppThemeBinding Light=Silver, Dark=SlateGray}"
+                                        BackgroundColor="{AppThemeBinding Light=Gainsboro, Dark=DimGray}">
+                                    <HorizontalStackLayout Spacing="10">
+                                        <Label Text="{Binding Date, StringFormat='{0:dd/MM/yyyy HH:mm}'}"
+                                               TextColor="{AppThemeBinding Light=MidnightBlue, Dark=White}"/>
+                                        <Label Text="{Binding Score, StringFormat='Score: {0}'}"
+                                               TextColor="{AppThemeBinding Light=DimGray, Dark=LightGray}"/>
+                                        <Label Text="{Binding Total, StringFormat='Total: {0}'}"
+                                               TextColor="{AppThemeBinding Light=DimGray, Dark=LightGray}"/>
+                                    </HorizontalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
         </VerticalStackLayout>
-    </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
