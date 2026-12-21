@@ -2,29 +2,58 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WorldExplorer.Views.SideBarPage"
-             Title="World Explorer">
-    
+             Title="World Explorer"
+             BackgroundColor="{AppThemeBinding Light=Gainsboro, Dark=#121417}">
+    <ContentPage.Resources>
+        <Style x:Key="NavButtonStyle"
+               TargetType="Button">
+            <Setter Property="HorizontalOptions"
+                    Value="Fill"/>
+            <Setter Property="Padding"
+                    Value="15,12"/>
+            <Setter Property="CornerRadius"
+                    Value="10"/>
+            <Setter Property="FontSize"
+                    Value="15"/>
+            <Setter Property="BackgroundColor"
+                    Value="Transparent"/>
+            <Setter Property="TextColor"
+                    Value="{AppThemeBinding Light=DimGray, Dark=#CBD5E1}"/>
+        </Style>
+        <Style x:Key="ActiveNavButton"
+               TargetType="Button"
+               BasedOn="{StaticResource NavButtonStyle}">
+            <Setter Property="FontAttributes"
+                    Value="Bold"/>
+            <Setter Property="BackgroundColor"
+                    Value="{AppThemeBinding Light=LightSteelBlue, Dark=#1E293B}"/>
+            <Setter Property="TextColor"
+                    Value="{AppThemeBinding Light=RoyalBlue, Dark=#93C5FD}"/>
+        </Style>
+    </ContentPage.Resources>
     <Grid x:Name="BaseGrid"
           ColumnDefinitions="180,*"
           ColumnSpacing="0">
         <!--Collapsible Sidebar-->
         <Border x:Name="SidebarPanel"
                 Grid.Column="0"
-                Padding="10"
-                StrokeThickness="0">
+                Padding="12,16"
+                StrokeThickness="0"
+                BackgroundColor="{AppThemeBinding Light=WhiteSmoke, Dark=#181B20}">
             <Grid RowDefinitions="Auto,*,Auto"
                   RowSpacing="16">
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Text="World Explorer"
                            FontAttributes="Bold"
                            FontSize="15"
-                           VerticalOptions="Center"/>
+                           VerticalOptions="Center"
+                           TextColor="{AppThemeBinding Light=MidnightBlue, Dark=#F9FAFB}"/>
                     <Button Grid.Column="1"
                             Text="X"
                             x:Name="ToggleSideBar"
                             Clicked="ToggleSideBar_Clicked"
                             BackgroundColor="Transparent"
-                            TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"
+                            TextColor="{AppThemeBinding Light=Gray, Dark=#9CA3AF}"
                             Padding="8,4"/>
                 </Grid>
                 <!--Navigation Buttons-->
@@ -33,16 +62,15 @@
                     <Button Text="Main Page"
                             x:Name="MainPageBtn"
                             Clicked="MainPage_Clicked"
-                            HorizontalOptions="Fill"
-                            CornerRadius="10"/>
+                            Style="{StaticResource ActiveNavButton}"/>
                     <Button Text="Quiz Page"
                             x:Name="QuizPageBtn"
                             Clicked="QuizPage_Clicked"
-                            CornerRadius="10"/>
+                            Style="{StaticResource NavButtonStyle}"/>
                     <Button Text="Compare Page"
                             x:Name="ComparePageBtn"
                             Clicked="ComparePage_Clicked"
-                            CornerRadius="10"/>
+                            Style="{StaticResource NavButtonStyle}"/>
                 </VerticalStackLayout>
                 <!--Custom image area and settings area-->
                 <HorizontalStackLayout Grid.Row="2"
@@ -60,7 +88,10 @@
                             x:Name="SettingsPageBtn"
                             Clicked="SettingsPage_Clicked"
                             CornerRadius="10"
-                            Padding="12,6"/>
+                            Padding="12,6"
+                            HorizontalOptions="Fill"
+                            BackgroundColor="{AppThemeBinding Light=Gainsboro, Dark=#262B33}"
+                            TextColor="{AppThemeBinding Light=MidnightBlue, Dark=#F9FAFB}"/>
                 </HorizontalStackLayout>
             </Grid>
         </Border>
@@ -69,21 +100,26 @@
               RowDefinitions="Auto,*">
             <HorizontalStackLayout Padding="12,8"
                                    Spacing="10"
-                                   BackgroundColor="{AppThemeBinding Light=#F4F6F9, Dark=#121417}">
+                                   BackgroundColor="{AppThemeBinding Light=WhiteSmoke, Dark=#181B20}"
+                                   VerticalOptions="Center">
                 <Button x:Name="OpenSideBarBtn"
                         Text="☰ Menu"
                         IsVisible="False"
                         Clicked="ToggleSideBar_Clicked"
                         CornerRadius="10"
-                        Padding="10,6"/>
+                        Padding="10,6"
+                        BackgroundColor="{AppThemeBinding Light=Gainsboro, Dark=#262B33}"
+                        TextColor="{AppThemeBinding Light=MidnightBlue, Dark=#F9FAFB}"/>
                 <Label x:Name="PageTitleLbl"
                        Text="Explore"
                        FontAttributes="Bold"
                        FontSize="15"
-                       VerticalOptions="Center"/>
+                       VerticalOptions="Center"
+                       TextColor="{AppThemeBinding Light=MidnightBlue, Dark=#F9FAFB}"/>
             </HorizontalStackLayout>
             <ContentView x:Name="PageHost"
-                         Grid.Row="1"/>
+                         Grid.Row="1"
+                         Padding="12"/>
         </Grid>
     </Grid>
 </ContentPage>

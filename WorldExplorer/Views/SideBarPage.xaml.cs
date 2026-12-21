@@ -78,7 +78,8 @@ public partial class SideBarPage : ContentPage
     }
 
     //swaps the target page's UI content and binding context into the page host and update the header
-    private void ShowPage(ContentPage page, string title)
+    //also changes the background color of the current page
+    private void ShowPage(ContentPage page, string title, Button? activeBtn = null)
     {
         //shows the page currently on inside the side bar
         PageTitleLbl.Text = title;
@@ -86,16 +87,21 @@ public partial class SideBarPage : ContentPage
         PageHost.BindingContext = page.BindingContext;
         //recheck settings on navigation so avatar edits from settings page show up right away
         LoadSidebarAvatar();
+
+        if (activeBtn != null)
+        {
+            UpdateNavSelection(activeBtn);
+        }
     }
 
     private void MainPage_Clicked(object sender, EventArgs e)
     {
-        ShowPage(_mainPage, "Main Page");
+        ShowPage(_mainPage, "Main Page",MainPageBtn);
     }
 
     private async void QuizPage_Clicked(object sender, EventArgs e)
     {
-        ShowPage(_quizPage, "Quiz");
+        ShowPage(_quizPage, "Quiz",QuizPageBtn);
         //hosted content pages dont always fire OnAppearing so we start the quiz jere
         try
         {
@@ -109,7 +115,7 @@ public partial class SideBarPage : ContentPage
 
     private async void ComparePage_Clicked(object sender, EventArgs e)
     {
-        ShowPage(_comparePage, "Compare");
+        ShowPage(_comparePage, "Compare",ComparePageBtn);
         try
         {
             await _comparePage.EnsureComparePageLoads();
@@ -123,6 +129,20 @@ public partial class SideBarPage : ContentPage
     //exposed so side bar can trigger initial loading when OnAppearing is skipped
     private void SettingsPage_Clicked(object sender, EventArgs e)
     {
-        ShowPage(_settingsPage, "Settings");
+        ShowPage(_settingsPage, "Settings",SettingsPageBtn);
+    }
+
+    //highlighting the active page
+    private void UpdateNavSelection(Button activeButton)
+    {
+        Button[] navButtons = [MainPageBtn, QuizPageBtn, ComparePageBtn];
+        foreach (Button btn in navButtons)
+        {
+            if (btn == activeButton)
+            {
+                btn.Style = (Style)Resources["ActiveNavButton"];
+            }
+            else btn.Style = (Style)Resources["NavButtonStyle"];
+        }
     }
 }
