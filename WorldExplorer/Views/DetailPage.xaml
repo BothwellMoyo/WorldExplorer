@@ -2,18 +2,55 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WorldExplorer.Views.DetailPage"
-             Title="DetailPage">
+             Title="DetailPage"
+             BackgroundColor="{AppThemeBinding Light=Gainsboro, Dark=Black}">
+    <ContentPage.Resources>
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="StrokeThickness" Value="1"/>
+            <Setter Property="StrokeShape" Value="RoundRectangle 12"/>
+            <Setter Property="Stroke" Value="{AppThemeBinding Light=Silver, Dark=SlateGray}"/>
+            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=WhiteSmoke, Dark=DarkSlateGray}"/>
+        </Style>
+    </ContentPage.Resources>
     <!--Showing everything about one country-->
     <ScrollView>
-        <VerticalStackLayout>
-            <Image Source="{Binding FlagUrl}" HeightRequest="120"/>
-            <Label Text="{Binding DisplayName}" FontAttributes="Bold" FontSize="20"/>
-            <Label Text="{Binding CapitalText, StringFormat='Capital: {0}'}"/>
-            <Label Text="{Binding RegionText, StringFormat='Region: {0}'}"/>
-            <Label Text="{Binding PopulationText, StringFormat='Population: {0}'}"/>
-            <Label Text="{Binding AreaText, StringFormat='Area: {0}'}"/>
-            <Label Text="{Binding LanguagesText, StringFormat='Languages: {0}'}"/>
-            <Label Text="{Binding CurrenciesText, StringFormat='Currencies: {0}'}"/>
-        </VerticalStackLayout>
+        <Border Style="{StaticResource CardStyle}">
+            <VerticalStackLayout>
+                <Image Source="{Binding FlagUrl}"
+                       IsVisible="{Binding HasFlag}"
+                       HeightRequest="120"
+                       HorizontalOptions="Center"/>
+                <Label Text="No flag"
+                       FontSize="13"
+                       HorizontalOptions="Center"
+                       TextColor="{AppThemeBinding Light=DimGray, Dark=LightGray}">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label"
+                                     Binding="{Binding HasFlag}"
+                                     Value="True">
+                            <Setter Property="IsVisible" Value="False"/>
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+                <Label Text="{Binding DisplayName}"
+                       FontAttributes="Bold" 
+                       FontSize="20"
+                       HorizontalOptions="Center"
+                       TextColor="{AppThemeBinding Light=MidnightBlue,Dark=LightGray}"/>
+                <Label Text="{Binding CapitalText, StringFormat='Capital: {0}'}"
+                       TextColor="{AppThemeBinding Light=MidnightBlue,Dark=LightGray}"/>
+                <Label Text="{Binding RegionText, StringFormat='Region: {0}'}"
+                       TextColor="{AppThemeBinding Light=DimGray, Dark=LightGray}"/>
+                <Label Text="{Binding PopulationText, StringFormat='Population: {0}'}"
+                       TextColor="{AppThemeBinding Light=DimGray, Dark=LightGray}"/>
+                <Label Text="{Binding AreaText, StringFormat='Area: {0}'}"
+                       TextColor="{AppThemeBinding Light=DimGray, Dark=LightGray}"/>
+                <Label Text="{Binding LanguagesText, StringFormat='Languages: {0}'}"
+                       TextColor="{AppThemeBinding Light=DimGray, Dark=LightGray}"/>
+                <Label Text="{Binding CurrenciesText, StringFormat='Currencies: {0}'}"
+                       TextColor="{AppThemeBinding Light=DimGray, Dark=LightGray}"/>
+            </VerticalStackLayout>
+        </Border>   
     </ScrollView>
 </ContentPage>

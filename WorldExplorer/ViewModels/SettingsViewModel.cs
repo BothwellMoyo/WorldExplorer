@@ -132,10 +132,9 @@ namespace WorldExplorer.ViewModels
                 //updates the page with a new image
                 OnPropertyChanged(nameof(CustomImage));
             }
-            catch(Exception e)
+            catch
             {
-                //if anything goes wrong display an alert
-                await Shell.Current.DisplayAlertAsync("Error: ",e.Message, "Ok");
+                r is
             }
         }
     }

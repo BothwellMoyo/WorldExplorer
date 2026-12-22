@@ -51,22 +51,6 @@ namespace WorldExplorer
             //triggering the viewModel
             _viewModel.SelectedRegion = RegionPicker.Items[RegionPicker.SelectedIndex];
         }
-
-        private async void Quiz_Clicked(object sender, EventArgs e)
-        {
-            await Navigation.PushAsync(new QuizPage());
-        }
-
-        private async void Compare_Clicked(object sender, EventArgs e)
-        {
-            await Navigation.PushAsync(new ComparePage());
-        }
-
-        private async void Settings_Clicked(object sender, EventArgs e)
-        {
-            await Navigation.PushAsync(new SettingsPage());
-        }
-
         private async void CountriesViewModel_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (e.CurrentSelection.Count == 0)

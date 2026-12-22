@@ -110,9 +110,25 @@
                               ColumnSpacing="12"
                               VerticalOptions="Center">
                             <Image Source="{Binding FlagUrl}"
+                                   IsVisible="{Binding HasFlag}"
                                    HeightRequest="40"
                                    Aspect="AspectFit"
                                    VerticalOptions="Center"/>
+                            <!--Putting a text incase theres no image for the country-->
+                            <Label Text="No Flag"
+                                   FontSize="11"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center"
+                                   VerticalOptions="Center"
+                                   TextColor="{AppThemeBinding Light=DimGray,Dark=LightGray}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding HasFlag}"
+                                                 Value="True">
+                                        <Setter Property="IsVisible" Value="False"/>
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
                             <VerticalStackLayout Grid.Column="1"
                                                  Spacing="2"
                                                  VerticalOptions="Center">

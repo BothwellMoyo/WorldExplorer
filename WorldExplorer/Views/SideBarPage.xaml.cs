@@ -24,6 +24,16 @@ public partial class SideBarPage : ContentPage
         //loads in avatar and show in main page before it loads
         LoadSidebarAvatar();
         ShowPage(_mainPage, "Main Page");
+
+        //start collapsed on phone screens so the page gets the full width
+        if (DeviceInfo.Idiom == DeviceIdiom.Phone)
+        {
+            _isSideBarOpen = false;
+            //make the grid 0
+            BaseGrid.ColumnDefinitions[0].Width = new GridLength(0);
+            SidebarPanel.IsVisible = false;
+            OpenSideBarBtn.IsVisible = true;
+        }
 	}
     //swaps detailpage into host area for the chosen country
     private void OnCountrySelected(Country country)
@@ -80,7 +90,7 @@ public partial class SideBarPage : ContentPage
     {
         _isSideBarOpen = !_isSideBarOpen;
         //if _isSideBarOpen then Make grind length 220 otherwise make it 0
-        BaseGrid.ColumnDefinitions[0].Width = _isSideBarOpen ? new GridLength(220) : new GridLength(0);
+        BaseGrid.ColumnDefinitions[0].Width = _isSideBarOpen ? new GridLength(180) : new GridLength(0);
         SidebarPanel.IsVisible = _isSideBarOpen;
         OpenSideBarBtn.IsVisible = !_isSideBarOpen;
     }
@@ -99,6 +109,14 @@ public partial class SideBarPage : ContentPage
         if (activeBtn != null)
         {
             UpdateNavSelection(activeBtn);
+            //auto close the side bar when a page is opened
+            if (DeviceInfo.Idiom == DeviceIdiom.Phone && _isSideBarOpen)
+            {
+                _isSideBarOpen = false;
+                BaseGrid.ColumnDefinitions[0].Width = new GridLength(0);
+                SidebarPanel.IsVisible = false;
+                OpenSideBarBtn.IsVisible = true;
+            }
         }
     }
 

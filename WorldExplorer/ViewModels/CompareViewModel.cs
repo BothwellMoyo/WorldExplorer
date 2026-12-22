@@ -107,7 +107,7 @@ namespace WorldExplorer.ViewModels
                 {
                     Summary = "Country " + _countryB.DisplayName + " has a larger population than Country " + _countryA.DisplayName;
                 }
-                else Summary = "Both countries have the same name";
+                else Summary = "Both countries have the same population";
             }
         }
     }

@@ -59,17 +59,20 @@ public class Country : ObservableObject
             return Capital != null && Capital.Count > 0;
         }
     }
+
+    public bool HasFlag => !string.IsNullOrWhiteSpace(FlagUrl);//true if a flag url exists
     public string FavText => IsFavourite ? "★" : "☆";//adding stars based on if favourite is true or false
 
     //safely displaying helpers, xaml is bound to this
+    //takes the properties and formats it incase it has bad data
     public string DisplayName => Name?.Common ?? "Unknown";//making sure it falls back cleanly if name is null
-    public string CapitalText => FirstCapital ?? "N/A"; //return n/a if null
+    public string CapitalText => FirstCapital ?? "N/A"; //return n/a if no capital is available
     public string? FirstCapital => Capital is { Count: > 0 } ? Capital[0] : null; //if empty then return null
-    public string RegionText => string.IsNullOrWhiteSpace(Region) ? "Unknown" : Region;//if not valid return unknown
-    public string FlagUrl => Flags?.Png ?? "";
-    public string PopulationText => Population?.ToString("N0") ?? "N/A";//return n/a if population is null
-    public string AreaText => Area is null ? "N/A" : $"{Area:#,##0.##} km²";//return n/a if area is null
-    public string LanguagesText => Languages is { Count: > 0 } ? string.Join(",", Languages) : "N/A";
+    public string RegionText => string.IsNullOrWhiteSpace(Region) ? "Unknown" : Region;//guards blank regions
+    public string FlagUrl => Flags?.Png ?? "";//empty string avoids null image source problems
+    public string PopulationText => Population?.ToString("N0") ?? "N/A";//formats population with thousands separators
+    public string AreaText => Area is null ? "N/A" : $"{Area:#,##0.##} km²";//formats the area of falls back to N/A
+    public string LanguagesText => Languages is { Count: > 0 } ? string.Join(", ", Languages) : "N/A";//joins languages with commas, or N/A if missing/empty
     public string CurrenciesText => Currencies is { Count: > 0 }
-        ? string.Join(",", Currencies.Select(c => $"{c.Name} ({c.Symbol})")) : "N/A";
+        ? string.Join(", ", Currencies.Select(c => $"{c.Name} ({c.Symbol})")) : "N/A";//formats each country with its symbol, or N/A if missing or empty
 }
