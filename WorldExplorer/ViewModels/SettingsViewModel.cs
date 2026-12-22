@@ -134,7 +134,6 @@ namespace WorldExplorer.ViewModels
             }
             catch
             {
-                r is
             }
         }
     }
